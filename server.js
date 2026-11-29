@@ -68,7 +68,7 @@ function resolve(t){if(!t.eating||G.phase!='playing'||!G.teams.includes(t))retur
  const tally={};Object.values(t.votes).forEach(v=>{if(others.find(o=>o.id==v))tally[v]=(tally[v]||0)+1});
  const mx=Math.max(0,...Object.values(tally));let best=Object.keys(tally).filter(k=>tally[k]==mx);
  if(!best.length)best=others.map(o=>String(o.id));
- const p=others.find(o=>o.id==best[Math.floor(Math.random()*best.length)]),win=t.mass>=p.mass;
+ const pid=best[Math.floor(Math.random()*best.length)],p=others.find(o=>o.id==pid)||others[0],win=t.mass>=p.mass; // pick the target ONCE (it used to re-roll inside find() and sometimes found nothing on a tie)
  io.emit('eat',{h:t.id,p:p.id,win,hn:t.name,pn:p.name});
  const fo=e=>1+(e>=1)+(e>=3),sc={win,hn:t.name,hc:t.color,hid:t.id,hf:fo(t.eats),hf2:win?fo(t.eats+1+p.eats):fo(t.eats),pn:p.name,pc:p.color,pid:p.id,pf:fo(p.eats),nt:G.nt}; // short scene for the students involved
  t.members.forEach(id=>io.to(id).emit('scene',{...sc,role:'hunter'}));if(win)p.members.forEach(id=>io.to(id).emit('scene',{...sc,role:'prey'}));
