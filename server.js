@@ -13,15 +13,23 @@ function manifest(){const m={frames:{},fps:{},audio:{},images:{}},root=path.join
    else if(['mp3','ogg','wav','m4a'].includes(ext))m.audio[dir+'/'+stem]=url}})(root);
  for(const d in m.frames)for(const a in m.frames[d])m.frames[d][a]=m.frames[d][a].sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
  return m}
-app.get('/assets.json',(q,r)=>r.json(manifest()));
+let _man;app.get('/assets.json',(q,r)=>r.json(_man||(_man=manifest()))); // built once, not on every request
 app.get('/qr.svg',async(q,r)=>{try{r.type('image/svg+xml').send(await QR.toString(String(q.query.u||'').slice(0,300),{type:'svg',margin:1}))}catch(e){r.status(400).end()}});
 const Q=require('./questions.json'),TAGS=[...new Set(Q.map(q=>q.tag))];
 const COLORS=['#ff6b6b','#4dabf7','#51cf66','#fcc419','#cc5de8','#ff922b','#20c997','#f06595'];
 const NAMES=['Red','Blue','Green','Yellow','Purple','Orange','Teal','Pink']; // same order as COLORS
 // ---- tweakable rules ----
-const PASS=(process.env.HOST_PASSCODE||'').trim(),HOST_ONLY=['config','start','nextround','again','reset','endnow'];
+const PASS=(process.env.HOST_PASSCODE||'').trim(),HOST_ONLY=['config','start','nextround','again','reset','endnow'],SEND_GAP=200;
 const START_MASS=10,GAIN=2,LOSS_PCT=0.1,MIN_MASS=6,FAIL_KEEP=0.8,VOTE_SECS=15,COUNTDOWN=3,MS=+process.env.MS_PER_MIN||60000;
 process.on('uncaughtException',e=>console.error('UNCAUGHT',e));process.on('unhandledRejection',e=>console.error('UNHANDLED',e)); // keep the game alive if something unexpected happens
+
+// ================= ROOMS: every teacher gets their own independent game =================
+const crypto=require('crypto');
+const MAXR=+process.env.MAX_ROOMS||30,MAXP=+process.env.MAX_PLAYERS||60,IDLE_MS=3*3600e3,AWAY_MS=20*60e3; // limits keep the free server from overloading
+const rooms=new Map();
+function Room(code){
+ const ch='r'+code,emit=(ev,d)=>io.to(ch).emit(ev,d),key=crypto.randomBytes(12).toString('hex');
+ let sendT=null,lastSend=0;
 let G={gone:{},phase:'setup',teams:[],players:{},cfg:null,count:0,pool:[],endAt:0,timeUp:false,base:null,round:-1,out:[],score:{},tc:{},rr:[],solo:false,soloTop:null,sn:{},nt:0};
 const mk=()=>Array.from({length:G.cfg.teams},(_,i)=>({id:i+1,name:NAMES[i],color:COLORS[i],mass:START_MASS,eats:0,eating:false,votes:{},done:{},members:[]}));
 const cnt=(t,id)=>Math.min(t.done[id]||0,G.cfg.quota);
@@ -31,10 +39,10 @@ const hue=i=>{const h=(i*137.5)%360,l=i%2?.5:.6,a=.7*Math.min(l,1-l),k=n=>{const
 function cands(t){const others=G.teams.filter(o=>o!==t).map(o=>o.id);let c=(t.cand||[]).filter(id=>others.includes(id));const rest=others.filter(id=>!c.includes(id)).sort(()=>Math.random()-.5);while(c.length<SOLO_CAND&&rest.length)c.push(rest.pop());return t.cand=c}
 const tm=sid=>{const p=G.players[sid];return p&&G.teams.find(t=>t.id==p.team)};
 const board=()=>G.base.map(b=>({id:b.id,name:b.name,color:b.color,pts:G.score[b.id]||0,gain:(G.rr.find(r=>r.id==b.id)||{}).pts||0,tc:G.tc[b.id]||0})).sort((a,b)=>b.pts-a.pts||b.tc-a.tc);
-const send=()=>io.emit('state',{solo:G.solo,soloTop:G.soloTop,nt:G.nt,rtag:G.cfg&&G.round>=0?tagOf(G.round):'',ntag:G.cfg?nextTag():'',pl:G.phase=='lobby'&&G.cfg&&G.cfg.mode=='solo'?Object.values(G.players).map(p=>p.name):null,timeUp:G.timeUp,round:G.round,left:G.phase=='playing'?Math.max(0,Math.round((G.endAt-Date.now())/1000)):0,
+const flush=()=>{clearTimeout(sendT);sendT=null;lastSend=Date.now();emit('state',{solo:G.solo,soloTop:G.soloTop,nt:G.nt,rtag:G.cfg&&G.round>=0?tagOf(G.round):'',ntag:G.cfg?nextTag():'',pl:G.phase=='lobby'&&G.cfg&&G.cfg.mode=='solo'?Object.values(G.players).map(p=>p.name):null,timeUp:G.timeUp,round:G.round,left:G.phase=='playing'?Math.max(0,Math.round((G.endAt-Date.now())/1000)):0,
  phase:G.phase,count:G.count,np:Object.keys(G.players).length,tags:TAGS,cfg:G.cfg,board:(G.phase=='results'||G.phase=='final')?board():null,
  teams:G.teams.map(t=>({id:t.id,name:t.name,color:t.color,mass:t.mass,ev:t.eats,cand:t.eating&&G.solo?cands(t):null,eating:t.eating,votes:t.votes,n:t.members.length,ids:t.members,names:t.members.map(i=>(G.players[i]||{}).name||'?'),vl:t.eating?Math.max(0,Math.round((t.vend-Date.now())/1000)):0,done:t.done,
-  need:t.members.length*G.cfg.quota,prog:t.members.reduce((a,i)=>a+cnt(t,i),0),fin:t.members.filter(i=>cnt(t,i)>=G.cfg.quota).length}))});
+  need:t.members.length*G.cfg.quota,prog:t.members.reduce((a,i)=>a+cnt(t,i),0),fin:t.members.filter(i=>cnt(t,i)>=G.cfg.quota).length}))})};
 function clean(){clearTimeout(G.endTimer);clearInterval(G.cd);G.teams.forEach(t=>clearTimeout(t.timer));G.teams=[];G.base=null;G.round=-1;G.out=[];G.score={};G.tc={};G.rr=[];G.timeUp=false;G.solo=false;G.bonus=false;G.soloTop=null;G.gone={};
  Object.values(G.players).forEach(p=>p.team=null)}
 function leave(id){const t=tm(id);if(t){t.members=t.members.filter(i=>i!=id);delete t.votes[id];delete t.done[id]}if(G.players[id])G.players[id].team=null}
@@ -69,7 +77,7 @@ function resolve(t){if(!t.eating||G.phase!='playing'||!G.teams.includes(t))retur
  const mx=Math.max(0,...Object.values(tally));let best=Object.keys(tally).filter(k=>tally[k]==mx);
  if(!best.length)best=others.map(o=>String(o.id));
  const pid=best[Math.floor(Math.random()*best.length)],p=others.find(o=>o.id==pid)||others[0],win=t.mass>=p.mass; // pick the target ONCE (it used to re-roll inside find() and sometimes found nothing on a tie)
- io.emit('eat',{h:t.id,p:p.id,win,hn:t.name,pn:p.name});
+ emit('eat',{h:t.id,p:p.id,win,hn:t.name,pn:p.name});
  const fo=e=>1+(e>=1)+(e>=3),sc={win,hn:t.name,hc:t.color,hid:t.id,hf:fo(t.eats),hf2:win?fo(t.eats+1+p.eats):fo(t.eats),pn:p.name,pc:p.color,pid:p.id,pf:fo(p.eats),nt:G.nt}; // short scene for the students involved
  t.members.forEach(id=>io.to(id).emit('scene',{...sc,role:'hunter'}));if(win)p.members.forEach(id=>io.to(id).emit('scene',{...sc,role:'prey'}));
  t.eating=false;t.done={};t.votes={};
@@ -77,45 +85,73 @@ function resolve(t){if(!t.eating||G.phase!='playing'||!G.teams.includes(t))retur
   G.teams=G.teams.filter(x=>x!==p);G.out.push(p.id);if(G.teams.length==1)setTimeout(()=>endRound(false),3000)}
  else t.mass=Math.max(MIN_MASS,Math.round(t.mass*FAIL_KEEP));
  send()}
-io.on('connection',s=>{
- const _on=s.on.bind(s);s.on=(ev,fn)=>_on(ev,(...a)=>{try{fn(...a)}catch(e){console.error('handler error',ev,e)}});
- s.use((p,next)=>{if(!PASS||s.isHost||!HOST_ONLY.includes(p[0]))next()}); // drop host-only commands from non-hosts
- s.on('hostauth',c=>{s.tries=(s.tries||0)+1;if(!PASS||c===PASS){s.isHost=true;s.emit('hostok')}else if(s.tries<=8)s.emit('hostno')});
- s.on('host',send);
- s.on('config',c=>{if(G.phase!='setup')return;
+const send=()=>{const w=lastSend+SEND_GAP-Date.now();if(w<=0)flush();else if(!sendT)sendT=setTimeout(flush,w)}; // at most ~5 broadcasts/sec per room
+ function bind(s,on){
+ on('config',c=>{if(G.phase!='setup')return;
   const n=Math.max(2,Math.min(8,+c.teams||4)),sl=Math.max(1,Math.min(10,+c.slots||4)),qt=Math.max(1,Math.min(5,+c.quota||2)),mn=Math.max(2,Math.min(20,+c.mins||8));
   const mode=c.mode=='solo'?'solo':'team',rounds=(Array.isArray(c.rounds)?c.rounds:[]).filter(x=>TAGS.includes(x)).slice(0,6);
   G.cfg={teams:n,slots:sl,quota:qt,mins:mn,rounds:rounds.length?rounds:[TAGS[0]],mode,lang:c.lang=='en'?'en':'both',solo:mode=='solo'?'':(TAGS.includes(c.solo)?c.solo:'')};
   G.teams=mode=='solo'?[]:mk();G.phase='lobby';send()});
- s.on('join',n=>{const name=String(n).replace(/[<>&"]/g,'').slice(0,16);G.players[s.id]={name,team:null};
+ const doJoin=n=>{const name=String(n).replace(/[<>&"]/g,'').slice(0,16);G.players[s.id]={name,team:null};
   const g=G.gone[name];delete G.gone[name];
   if(G.base&&g&&Date.now()-g.at<600000&&['countdown','playing','results'].includes(G.phase))rejoin(s.id,g);
   else if(G.phase=='countdown'||G.phase=='playing')place(s.id);
-  send()});
- s.on('pick',id=>{const p=G.players[s.id],t=G.teams.find(x=>x.id==id);
+  send()};
+ on('pick',id=>{const p=G.players[s.id],t=G.teams.find(x=>x.id==id);
   if(!p||G.phase!='lobby'||!t||p.team==id||t.members.length>=G.cfg.slots)return;
   leave(s.id);t.members.push(s.id);p.team=id;s.emit('you',id);send()});
- s.on('start',()=>{if(G.phase!='lobby')return;
+ on('start',()=>{if(G.phase!='lobby')return;
   if(G.cfg.mode!='solo')Object.keys(G.players).filter(id=>G.players[id].team==null).forEach(place);
   if(G.cfg.mode=='solo'){G.base=[];Object.keys(G.players).forEach(id=>addBase(id))}else G.base=G.teams.map(t=>({id:t.id,name:t.name,color:t.color,members:[...t.members]}));G.score={};G.tc={};G.round=-1;startRound()});
- s.on('nextround',()=>{if(G.phase=='results')startRound()});
- s.on('again',()=>{if(G.phase!='final')return;clean();G.teams=G.cfg.mode=='solo'?[]:mk();G.phase='lobby';io.emit('you',null);send()});
- s.on('endnow',()=>endRound(false));
- s.on('reset',()=>{clean();G.phase='setup';send()});
- s.on('next',()=>{const t=tm(s.id);if(!t||t.eating||G.phase!='playing'||cnt(t,s.id)>=G.cfg.quota)return;
+ on('nextround',()=>{if(G.phase=='results')startRound()});
+ on('again',()=>{if(G.phase!='final')return;clean();G.teams=G.cfg.mode=='solo'?[]:mk();G.phase='lobby';emit('you',null);send()});
+ on('endnow',()=>endRound(false));
+ on('reset',()=>{clean();G.phase='setup';send()});
+ on('next',()=>{const t=tm(s.id);if(!t||t.eating||G.phase!='playing'||cnt(t,s.id)>=G.cfg.quota)return;
   const p=G.players[s.id];if(!p.deck||!p.deck.length){p.deck=G.pool.slice().sort(()=>Math.random()-.5);if(p.deck.length>1&&p.deck[p.deck.length-1]===p.last)p.deck.unshift(p.deck.pop())}
   const i=p.deck.pop();p.last=i;s.emit('q',{id:i,q:Q[i].q,o:Q[i].o})});
- s.on('ans',({id,c})=>{const t=tm(s.id);if(!t||t.eating||G.phase!='playing'||!Q[id]||cnt(t,s.id)>=G.cfg.quota)return;const ok=c==Q[id].a,m0=t.mass;
+ on('ans',({id,c})=>{const t=tm(s.id);if(!t||t.eating||G.phase!='playing'||!Q[id]||cnt(t,s.id)>=G.cfg.quota)return;const ok=c==Q[id].a,m0=t.mass;
   if(ok){t.mass+=GAIN;t.done[s.id]=cnt(t,s.id)+1;const b=G.base&&G.base.find(b=>b.members.includes(s.id));if(b)G.tc[b.id]=(G.tc[b.id]||0)+1;chk(t)}
   else t.mass=Math.max(MIN_MASS,Math.round(t.mass*(1-LOSS_PCT)*10)/10);
-  io.emit('fx',{t:t.id,k:ok?'ok':'no'});s.emit('res',{ok,a:Q[id].o[Q[id].a],m0,m1:t.mass});send()});
- s.on('vote',id=>{const t=tm(s.id);if(!t||!t.eating||(G.solo&&!cands(t).includes(id)))return;t.votes[s.id]=id;
+  emit('fx',{t:t.id,k:ok?'ok':'no'});s.emit('res',{ok,a:Q[id].o[Q[id].a],m0,m1:t.mass});send()});
+ on('vote',id=>{const t=tm(s.id);if(!t||!t.eating||(G.solo&&!cands(t).includes(id)))return;t.votes[s.id]=id;
   const tally={};Object.values(t.votes).forEach(v=>{if(G.teams.some(o=>o.id==v&&o!==t))tally[v]=(tally[v]||0)+1});
   const cs=Object.values(tally).sort((a,b)=>b-a),left=t.members.length-Object.keys(t.votes).length;
   if(left<=0||(G.solo?cands(t).length:G.teams.length-1)<=1||(cs.length&&cs[0]-(cs[1]||0)>left))resolve(t);else send()}); // resolve early once the vote can no longer change
- s.on('disconnect',()=>{const t=tm(s.id),pl=G.players[s.id];
+ on('disconnect',()=>{const t=tm(s.id),pl=G.players[s.id];
   if(pl&&G.base){const b=G.base.find(b=>b.members.includes(s.id));if(b)G.gone[pl.name]={bid:b.id,tid:pl.team,at:Date.now()}} // remember who left so a refresh can put them back
   leave(s.id);delete G.players[s.id];if(G.base){G.base.forEach(b=>b.members=b.members.filter(i=>i!=s.id));if(G.cfg.mode=='solo')G.base=G.base.filter(b=>b.members.length)}
   if(t&&G.teams.includes(t)){chk(t);if(t.eating&&t.members.length&&Object.keys(t.votes).length>=t.members.length)resolve(t)}send()});
+
+ return {doJoin}}
+ function destroy(){clearTimeout(G.endTimer);clearInterval(G.cd);clearTimeout(sendT);G.teams.forEach(t=>clearTimeout(t.timer));G.phase='dead'}
+ return {code,ch,key,G,send,bind,destroy,hosts:0,hostAway:Date.now(),last:Date.now()}}
+function newCode(){for(let i=0;i<300;i++){const c=String(1000+Math.floor(Math.random()*9000));if(!rooms.has(c))return c}return null}
+function closeRoom(r){rooms.delete(r.code);r.destroy();const ids=io.sockets.adapter.rooms.get(r.ch);
+ if(ids)[...ids].forEach(id=>{const x=io.sockets.sockets.get(id);if(x){x.room=null;x.isHost=false;x.leave(r.ch);x.emit('noroom')}})}
+setInterval(()=>{const n=Date.now();[...rooms.values()].forEach(r=>{if(n-r.last>IDLE_MS||(!r.hosts&&n-r.hostAway>AWAY_MS)){console.log('closing idle room',r.code);closeRoom(r)}})},60000);
+const digits=v=>String(v==null?'':v).replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/\D/g,'').slice(0,6); // accepts full-width digits from the Japanese keyboard
+io.on('connection',s=>{
+ const safe=(ev,fn)=>(...a)=>{try{fn(...a)}catch(e){console.error('handler error',ev,e)}};
+ const on0=(ev,fn)=>s.on(ev,safe(ev,fn));
+ function attach(r,host){s.room=r;s.isHost=host;s.join(r.ch);
+  const on=(ev,fn)=>s.on(ev,safe(ev,(...a)=>{if(s.room!==r)return;if(HOST_ONLY.includes(ev)&&!s.isHost)return;r.last=Date.now();fn(...a)})); // each handler only acts for the room it was made for
+  const b=r.bind(s,on);if(host){r.hosts++;s.emit('hostroom',{code:r.code,key:r.key})}r.send();return b}
+ s.emit('hello',{needPass:!!PASS});
+ on0('hostcreate',pw=>{
+  if(s.room&&s.isHost){s.emit('hostroom',{code:s.room.code,key:s.room.key});return}
+  if(s.room)return;
+  if(PASS&&String(pw||'').trim()!==PASS){s.tries=(s.tries||0)+1;if(s.tries<=8)s.emit('hostno');return}
+  if(rooms.size>=MAXR){s.emit('busy');return}
+  const code=newCode();if(!code){s.emit('busy');return}
+  const r=Room(code);rooms.set(code,r);console.log('room',code,'opened; rooms:',rooms.size);attach(r,true)});
+ on0('hostresume',d=>{if(s.room)return;const r=rooms.get(digits(d&&d.code));
+  if(!r||r.key!==(d&&d.key)){s.tries=(s.tries||0)+1;if(s.tries<=30)s.emit('noroom');return}attach(r,true)});
+ on0('join',d=>{if(s.room)return;const r=rooms.get(digits(d&&d.code));
+  if(!r){s.emit('noroom');return}
+  if(Object.keys(r.G.players).length>=MAXP){s.emit('full');return}
+  attach(r,false).doJoin(d.name)});
+ on0('closeroom',()=>{if(s.room&&s.isHost){console.log('room',s.room.code,'closed by host');closeRoom(s.room)}});
+ s.on('disconnect',()=>{const r=s.room;if(r&&s.isHost){r.hosts=Math.max(0,r.hosts-1);if(!r.hosts)r.hostAway=Date.now()}});
 });
-srv.listen(process.env.PORT||3000,()=>console.log('Host screen: http://localhost:3000/host.html'));
+srv.listen(process.env.PORT||3000,()=>console.log('Teacher page: http://localhost:'+(process.env.PORT||3000)+'/host.html'));
