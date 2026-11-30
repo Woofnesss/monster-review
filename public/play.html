@@ -14,16 +14,20 @@ h1 .ja,h2 .ja{display:block;margin-top:.2em}
 <script src=/socket.io/socket.io.js></script><script src=/art.js></script>
 <script>
 const s=io(),m=document.getElementById('m'),tp=document.getElementById('tp'),fill=document.getElementById('fill');
-let S={teams:[],phase:'setup'},me=null,og=null,cur=null,locked=false,mode='',joined=false,myName='';
+let S={teams:[],phase:'setup'},me=null,og=null,cur=null,locked=false,mode='',joined=false,myName='',myCode='';
 const WRONG_MS=2200,OK_MS=1100,SCENE_MS=3600;
 const EN=()=>S.cfg&&S.cfg.lang=='en';
 const L=(en,ja)=>EN()?en:`${en}<br><span class=ja>${ja}</span>`;      // two-line text: English, then Japanese
 const L1=(en,ja)=>EN()?en:`${en} / ${ja}`;                            // one-line text
 const JA={Red:'赤',Blue:'青',Green:'緑',Yellow:'黄',Purple:'紫',Orange:'オレンジ',Teal:'青緑',Pink:'ピンク'};
 const colName=n=>EN()||!JA[n]?n:`${n} ${JA[n]}`,formOf=t=>1+(t.ev>=1)+(t.ev>=3);
-m.innerHTML=`<img src="/assets/ui/title.png" onerror="this.remove()" style="display:block;margin:0 auto;max-width:min(420px,80vw)"><h1>${L('Join the game','ゲームに参加')}</h1><input id=nm placeholder="Your name / 名前"><br><button onclick="join()">${L('Join','参加')}</button>`;
-function join(){const n=nm.value.trim();if(!n)return;joined=true;myName=n;s.emit('join',n)}
-s.on('connect',()=>{if(joined)s.emit('join',myName)});   // wifi blip or refresh: go straight back in
+function form(msg){mode='';clear_();const q=new URLSearchParams(location.search).get('room')||sessionStorage.getItem('mr_code')||'';
+ m.innerHTML=`<img src="/assets/ui/title.png" onerror="this.remove()" style="display:block;margin:0 auto;max-width:min(420px,80vw)"><h1>${L('Join the game','ゲームに参加')}</h1>${msg?`<p style="color:#ffa8a8;font-size:1.3rem">${msg}</p>`:''}<input id=rc inputmode=numeric autocomplete=off placeholder="Room code / ルームコード" value="${q.replace(/\D/g,'')}"><br><input id=nm placeholder="Your name / 名前" value="${(sessionStorage.getItem('mr_name')||'').replace(/"/g,'')}"><br><button onclick="join()">${L('Join','参加')}</button>`}
+form('');
+function join(){const n=nm.value.trim(),c=rc.value.replace(/[０-９]/g,d=>String.fromCharCode(d.charCodeAt(0)-65248)).replace(/\D/g,'');if(!n||!c)return;joined=true;myName=n;myCode=c;sessionStorage.setItem('mr_name',n);sessionStorage.setItem('mr_code',c);s.emit('join',{code:c,name:n})}
+s.on('noroom',()=>{joined=false;S={teams:[],phase:'setup'};me=og=null;form(L1('Room not found','ルームが見つかりません'))});
+s.on('full',()=>{joined=false;form(L1('This room is full','このルームはいっぱいです'))});
+s.on('connect',()=>{if(joined)s.emit('join',{code:myCode,name:myName})});   // wifi blip or refresh: go straight back in
 s.on('you',id=>me=id);s.on('orig',id=>og=id);
 s.on('state',st=>{S=st;S.rt=Date.now();draw()});
 function clear_(){tp.innerHTML='';fill.style.width=0}
