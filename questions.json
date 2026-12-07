@@ -1483,5 +1483,1358 @@
 "where"
 ],
 "a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "My friends ___ in Class 2.",
+"o": [
+"am",
+"are",
+"is",
+"be"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Where ___ you from?",
+"o": [
+"do",
+"is",
+"are",
+"am"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ is my bag? It's on the desk.",
+"o": [
+"When",
+"Who",
+"Why",
+"Where"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "\"Is he your brother?\" \"No, he ___.\"",
+"o": [
+"aren't",
+"isn't",
+"doesn't",
+"don't"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "I ___ not hungry.",
+"o": [
+"do",
+"are",
+"is",
+"am"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "We ___ happy today.",
+"o": [
+"am",
+"is",
+"be",
+"are"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "He ___ in Tokyo now.",
+"o": [
+"does",
+"is",
+"am",
+"are"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "I ___ tennis every day.",
+"o": [
+"playing",
+"play",
+"to play",
+"plays"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ do you eat lunch? At noon.",
+"o": [
+"Who",
+"When",
+"Where",
+"Why"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "I ___ like natto.",
+"o": [
+"don't",
+"am not",
+"doesn't",
+"not"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Do you ___ English?",
+"o": [
+"studies",
+"study",
+"studied",
+"studying"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "I have two ___ of cookies.",
+"o": [
+"boxes",
+"box",
+"boxs",
+"boxies"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Ken ___ swim fast.",
+"o": [
+"cans",
+"can to",
+"can",
+"are can"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Can you ___ the piano?",
+"o": [
+"playing",
+"play",
+"plays",
+"played"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "She ___ play the guitar, but not the piano.",
+"o": [
+"has",
+"is",
+"can",
+"does"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "What can you ___?",
+"o": [
+"does",
+"doing",
+"to do",
+"do"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ you speak English? Yes, I can.",
+"o": [
+"Does",
+"Are",
+"Can",
+"Is"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ is that boy? He is my brother.",
+"o": [
+"What",
+"When",
+"Where",
+"Who"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "(far away) ___ is my school.",
+"o": [
+"Those",
+"These",
+"That",
+"This"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "\"Is this your pen?\" \"Yes, ___ is.\"",
+"o": [
+"that",
+"it",
+"this",
+"they"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "What ___ that?",
+"o": [
+"does",
+"is",
+"do",
+"are"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "My father ___ to work by car.",
+"o": [
+"go",
+"is go",
+"goes",
+"going"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "She ___ a dog.",
+"o": [
+"haves",
+"have",
+"has",
+"having"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Does Tom ___ soccer?",
+"o": [
+"liked",
+"like",
+"likes",
+"liking"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Aya does not ___ the piano.",
+"o": [
+"plays",
+"played",
+"playing",
+"play"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "My mother ___ TV in the evening.",
+"o": [
+"watches",
+"watchs",
+"watch",
+"watching"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Ken ___ study math. He studies English.",
+"o": [
+"doesn't",
+"isn't",
+"not",
+"don't"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Tom is my friend. I like ___.",
+"o": [
+"his",
+"her",
+"him",
+"he"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Look at those girls. I know ___.",
+"o": [
+"their",
+"they",
+"she",
+"them"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "This is Aya. ___ bag is blue.",
+"o": [
+"Her",
+"She",
+"He",
+"Hers"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Why do you like summer? ___ I like swimming.",
+"o": [
+"But",
+"So",
+"And",
+"Because"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ is she happy? Because it's her birthday.",
+"o": [
+"When",
+"Where",
+"Why",
+"Who"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "These are Ken and Aya. ___ are my friends.",
+"o": [
+"Their",
+"They",
+"Them",
+"We"
+],
+"a": 1
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "There ___ a cat under the table.",
+"o": [
+"is",
+"has",
+"are",
+"be"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "There ___ two cats in the room.",
+"o": [
+"be",
+"is",
+"are",
+"have"
+],
+"a": 2
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "___ many students are there in your class?",
+"o": [
+"How",
+"Where",
+"What",
+"Who"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "How do you go to school? I go ___ bike.",
+"o": [
+"in",
+"with",
+"on",
+"by"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Is there a library near here? Yes, there ___.",
+"o": [
+"does",
+"are",
+"it is",
+"is"
+],
+"a": 3
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "There ___ any milk in the fridge.",
+"o": [
+"isn't",
+"aren't",
+"doesn't",
+"don't"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "How ___ you come to school?",
+"o": [
+"do",
+"does",
+"is",
+"are"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "Mr. Sato ___ a teacher.",
+"o": [
+"is",
+"are",
+"do",
+"am"
+],
+"a": 0
+},
+{
+"tag": "Grade 1: mixed review",
+"q": "I ___ a lot of books.",
+"o": [
+"have",
+"is",
+"am",
+"has"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I am ___ to visit Kyoto next week.",
+"o": [
+"went",
+"will",
+"going",
+"go"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "She is going to ___ a movie tomorrow.",
+"o": [
+"see",
+"saw",
+"sees",
+"seeing"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "It ___ be sunny tomorrow.",
+"o": [
+"is",
+"are",
+"does",
+"will"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Are you going to ___ soccer this weekend?",
+"o": [
+"plays",
+"played",
+"playing",
+"play"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I ___ help you. Don't worry.",
+"o": [
+"am",
+"was",
+"will",
+"have"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "___ English is fun.",
+"o": [
+"Study",
+"Studied",
+"To studying",
+"Studying"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I think ___ Aya is kind.",
+"o": [
+"because",
+"that",
+"who",
+"what"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "___ I was a child, I liked cats.",
+"o": [
+"If",
+"When",
+"Because",
+"Then"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "___ it rains tomorrow, I will stay home.",
+"o": [
+"But",
+"Because",
+"Then",
+"If"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I like ___ pictures.",
+"o": [
+"take",
+"took",
+"takes",
+"taking"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "If it ___ sunny tomorrow, let's go hiking.",
+"o": [
+"will be",
+"be",
+"is",
+"was"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Playing video games ___ fun.",
+"o": [
+"are",
+"is",
+"be",
+"do"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I want ___ a doctor.",
+"o": [
+"be",
+"to being",
+"to be",
+"being"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I went to the shop ___ some bread.",
+"o": [
+"to buy",
+"buy",
+"buying",
+"bought"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Do you have anything ___ drink?",
+"o": [
+"in",
+"for",
+"of",
+"to"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I'm glad ___ you.",
+"o": [
+"saw",
+"see",
+"to see",
+"seeing"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I have a lot of homework ___ today.",
+"o": [
+"to do",
+"doing",
+"do",
+"did"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "She likes ___ books.",
+"o": [
+"read",
+"reading",
+"reads",
+"to reading"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "It is a rule. You ___ run in the hall.",
+"o": [
+"must not",
+"don't have to",
+"will",
+"can"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "We ___ study hard for the test.",
+"o": [
+"must",
+"are must",
+"must to",
+"have"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Do you ___ go to school on Sunday?",
+"o": [
+"must to",
+"must",
+"have to",
+"has to"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "She ___ get up early. It's Sunday.",
+"o": [
+"has to",
+"doesn't have to",
+"must not",
+"must"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "He ___ wash the dishes every day.",
+"o": [
+"haves to",
+"have to",
+"must to",
+"has to"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Do you know ___ to play shogi?",
+"o": [
+"who",
+"how",
+"why",
+"what"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "He looks ___ today.",
+"o": [
+"happy",
+"happiness",
+"to happy",
+"happily"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "My grandfather gave ___ a watch.",
+"o": [
+"me",
+"to I",
+"I",
+"my"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "She taught ___ English.",
+"o": [
+"us",
+"our",
+"we",
+"to we"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I gave a present ___ Aya.",
+"o": [
+"to",
+"at",
+"of",
+"with"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "That dog looks ___.",
+"o": [
+"to hungry",
+"hungry",
+"hungrily",
+"hunger"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Please tell me ___ to get to the station.",
+"o": [
+"who",
+"how",
+"when",
+"what"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Miho runs ___ than Maki.",
+"o": [
+"fastest",
+"fast",
+"faster",
+"more fast"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "This book is ___ than that book.",
+"o": [
+"interesting",
+"most interesting",
+"more interesting",
+"interestinger"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Soccer is ___ popular than baseball in my class.",
+"o": [
+"very",
+"more",
+"most",
+"much"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "My sister is 10. I am 14. She is ___ than me.",
+"o": [
+"younger",
+"youngest",
+"more young",
+"young"
+],
+"a": 0
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I like English ___ than math.",
+"o": [
+"best",
+"well",
+"good",
+"better"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Hello Kitty is the ___ of all the characters.",
+"o": [
+"more cute",
+"cute",
+"cutest",
+"cuter"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Soccer is the ___ famous sport in the world.",
+"o": [
+"much",
+"very",
+"more",
+"most"
+],
+"a": 3
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Ken is as ___ as Tom. They are both 160 cm.",
+"o": [
+"taller",
+"more tall",
+"tall",
+"tallest"
+],
+"a": 2
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "Japanese is not as difficult ___ math.",
+"o": [
+"to",
+"as",
+"with",
+"than"
+],
+"a": 1
+},
+{
+"tag": "Grade 2: mixed review",
+"q": "I like oden the ___ of all Japanese food.",
+"o": [
+"good",
+"better",
+"well",
+"best"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "My mother told me ___ my room.",
+"o": [
+"clean",
+"cleaned",
+"cleaning",
+"to clean"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I want you ___ me.",
+"o": [
+"helped",
+"to help",
+"helping",
+"help"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "It is difficult ___ me to get up early.",
+"o": [
+"to",
+"for",
+"with",
+"of"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "My teacher asked us ___ quiet.",
+"o": [
+"are",
+"being",
+"be",
+"to be"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "It is fun ___ play tennis.",
+"o": [
+"at",
+"of",
+"for",
+"to"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have ___ to Okinawa twice.",
+"o": [
+"be",
+"was",
+"being",
+"been"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Have you ever ___ sushi?",
+"o": [
+"eaten",
+"ate",
+"eat",
+"eating"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have never ___ a koala.",
+"o": [
+"saw",
+"seeing",
+"seen",
+"see"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "How many times have you ___ Tokyo?",
+"o": [
+"visit",
+"visiting",
+"visited",
+"visits"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "He has ___ this movie five times.",
+"o": [
+"seen",
+"saw",
+"see",
+"sees"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have just ___ my homework.",
+"o": [
+"finishing",
+"finished",
+"finish",
+"finishes"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Have you eaten lunch ___?",
+"o": [
+"last",
+"ago",
+"yet",
+"just"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have lived here ___ ten years.",
+"o": [
+"ago",
+"for",
+"since",
+"in"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have known her ___ last year.",
+"o": [
+"since",
+"for",
+"from",
+"ago"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "It has been ___ since this morning.",
+"o": [
+"rained",
+"rain",
+"raining",
+"rains"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "How long have you ___ English?",
+"o": [
+"studying",
+"studied",
+"study",
+"studies"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "My friends ___ me Taka.",
+"o": [
+"calls",
+"say",
+"tell",
+"call"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The news made me ___.",
+"o": [
+"to happy",
+"happily",
+"happiness",
+"happy"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "My mother lets me ___ games.",
+"o": [
+"played",
+"play",
+"playing",
+"to play"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Our teacher told us ___ we have a test.",
+"o": [
+"to",
+"that",
+"what",
+"because"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This song makes me ___.",
+"o": [
+"cries",
+"crying",
+"cry",
+"to cry"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The boy ___ over there is my brother.",
+"o": [
+"running",
+"run",
+"ran",
+"runs"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Look at the girl ___ the guitar.",
+"o": [
+"playing",
+"played",
+"play",
+"plays"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This is a picture ___ by my father.",
+"o": [
+"taking",
+"take",
+"taken",
+"took"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "English is a language ___ all over the world.",
+"o": [
+"speak",
+"spoken",
+"speaking",
+"spoke"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have a friend ___ Ken.",
+"o": [
+"called",
+"calls",
+"call",
+"calling"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Do you know where she ___?",
+"o": [
+"lives",
+"does live",
+"living",
+"live"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I don't know what ___.",
+"o": [
+"is this",
+"does this",
+"this is",
+"this does"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Can you tell me ___ the station is?",
+"o": [
+"who",
+"what",
+"where",
+"why"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I know what time the movie ___.",
+"o": [
+"starting",
+"start",
+"does start",
+"starts"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "Do you know how old ___?",
+"o": [
+"does he",
+"he is",
+"he does",
+"is he"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "I have a friend ___ plays the guitar.",
+"o": [
+"who",
+"what",
+"whose",
+"which"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This is a dog ___ can swim.",
+"o": [
+"what",
+"where",
+"whose",
+"which"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "A teacher is a person ___ teaches students.",
+"o": [
+"who",
+"which",
+"where",
+"what"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This is the train ___ goes to Tokyo.",
+"o": [
+"that",
+"where",
+"what",
+"who"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The girl ___ is singing is my sister.",
+"o": [
+"which",
+"when",
+"who",
+"what"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This is the book ___ I bought yesterday.",
+"o": [
+"what",
+"who",
+"where",
+"that"
+],
+"a": 3
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The movie ___ I saw last night was great.",
+"o": [
+"which",
+"who",
+"when",
+"where"
+],
+"a": 0
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The cake Aya ___ was delicious.",
+"o": [
+"makes",
+"make",
+"made",
+"making"
+],
+"a": 2
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "This is the song ___ I like the best.",
+"o": [
+"where",
+"that",
+"who",
+"when"
+],
+"a": 1
+},
+{
+"tag": "Grade 3: mixed review",
+"q": "The picture Ken ___ is famous.",
+"o": [
+"takes",
+"taking",
+"take",
+"took"
+],
+"a": 3
 }
 ]
